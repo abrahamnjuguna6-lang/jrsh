@@ -1,0 +1,130 @@
+{% extends "auth_base.html" %}
+{% load static %}
+
+{% block title %}Sign up as a parent | jrsh{% endblock %}
+{% block main_class %}flex min-h-screen{% endblock %}
+
+{% block content %}
+<!-- Left Column: Authentication Form -->
+<section class="w-full lg:w-1/2 flex flex-col p-6 md:p-12 relative z-10">
+<div class="mb-12">
+<a href="{% url 'home' %}">
+<img alt="jrsh logo" class="h-10 w-auto" src="{% static 'images/jrsh/logo.png' %}"/>
+</a>
+</div>
+<div class="flex-grow flex items-center justify-center">
+<div class="w-full max-w-[480px] bg-white p-8 md:p-10 rounded-[32px] border border-warm-border shadow-[0_8px_30px_rgb(23,58,44,0.04)]">
+<div class="mb-8">
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-forest mb-2">
+    Create your account
+</h1>
+<p class="text-forest/60 font-medium">
+    Join jrsh as a parent or a tutor.
+</p>
+</div>
+<!-- Role toggle: this page is the "parent" state; the inactive option navigates to the tutor signup page -->
+<div class="bg-cream p-1.5 rounded-full flex gap-1 mb-8">
+<span class="flex-1 py-3 px-6 rounded-full text-sm font-bold text-center bg-forest text-white">I'm a parent</span>
+<a class="flex-1 py-3 px-6 rounded-full text-sm font-bold text-center text-forest/40 hover:text-forest transition-all duration-300" href="{% url 'register-tutor' %}">I'm a tutor</a>
+</div>
+
+{% if form.non_field_errors %}
+<div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+</div>
+{% endif %}
+
+<form class="space-y-5" method="post" novalidate>
+{% csrf_token %}
+<!-- Email -->
+<div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-forest/40">mail</span>
+<input class="w-full pl-14 pr-6 py-4 bg-white border border-warm-border rounded-full text-forest placeholder:text-forest/30 transition-all focus:border-primary" id="{{ form.email.id_for_label }}" name="{{ form.email.html_name }}" placeholder="Email address" type="email" value="{{ form.email.value|default:'' }}"/>
+</div>
+{% if form.email.errors %}<p class="text-sm text-red-600 mt-1 ml-1">{{ form.email.errors.0 }}</p>{% endif %}
+</div>
+<!-- Password -->
+<div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-forest/40">lock</span>
+<input class="w-full pl-14 pr-14 py-4 bg-white border border-warm-border rounded-full text-forest placeholder:text-forest/30 transition-all focus:border-primary" id="{{ form.password1.id_for_label }}" name="{{ form.password1.html_name }}" placeholder="Password" type="password"/>
+<button class="absolute right-5 top-1/2 -translate-y-1/2 text-forest/40 hover:text-primary transition-colors" id="toggle-password1" type="button">
+<span class="material-symbols-outlined" id="toggle-password1-icon">visibility</span>
+</button>
+</div>
+{% if form.password1.errors %}<p class="text-sm text-red-600 mt-1 ml-1">{{ form.password1.errors.0 }}</p>{% endif %}
+</div>
+<!-- Confirm Password -->
+<div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-forest/40">shield</span>
+<input class="w-full pl-14 pr-6 py-4 bg-white border border-warm-border rounded-full text-forest placeholder:text-forest/30 transition-all focus:border-primary" id="{{ form.password2.id_for_label }}" name="{{ form.password2.html_name }}" placeholder="Confirm Password" type="password"/>
+</div>
+{% if form.password2.errors %}<p class="text-sm text-red-600 mt-1 ml-1">{{ form.password2.errors.0 }}</p>{% endif %}
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary hover:opacity-90 text-white font-bold py-4 px-8 rounded-full shadow-lg shadow-primary/20 transition-all transform active:scale-[0.98] duration-150 mt-4" type="submit">
+    Create parent account
+</button>
+</form>
+<div class="mt-8 text-center">
+<p class="text-sm font-medium text-forest/60">
+    Already have an account?
+    <a class="text-primary font-bold hover:underline decoration-2 underline-offset-4 ml-1" href="{% url 'login' %}">Log in</a>
+</p>
+</div>
+</div>
+</div>
+<div class="lg:hidden text-center mt-12 py-4 text-xs font-medium text-forest/30">
+    &copy; 2026 jrsh. All rights reserved.
+</div>
+</section>
+<!-- Right Column: Visual Inspiration (Desktop Only) -->
+<section class="hidden lg:flex w-1/2 relative overflow-hidden bg-forest items-center justify-center">
+<div class="organic-blob absolute w-[140%] h-[140%] -top-[20%] -right-[20%] opacity-20"></div>
+<div class="organic-blob absolute w-[100%] h-[100%] top-[10%] left-[10%] opacity-10"></div>
+<div class="relative z-10 w-full h-full p-12 flex flex-col justify-center items-center">
+<div class="relative w-full max-w-[580px] aspect-[0.67] group">
+<div class="absolute -top-6 -left-6 z-20 bg-gold text-forest p-4 rounded-2xl shadow-xl transform -rotate-3 group-hover:rotate-0 transition-transform duration-500">
+<span class="material-symbols-outlined text-3xl mb-1 block" style="font-variation-settings: 'FILL' 1;">star</span>
+<p class="font-headline font-extrabold text-lg leading-none">Top Rated</p>
+<p class="text-xs font-bold opacity-70">Platform 2026</p>
+</div>
+<div class="w-full h-full rounded-[40px] overflow-hidden border-[12px] border-white/10 shadow-2xl relative">
+<img alt="A tutor and a student during an in-person lesson" class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-[2000ms] ease-out" src="{% static 'images/jrsh/signup-tutor-student.jpg' %}"/>
+<div class="absolute inset-0 bg-gradient-to-t from-forest/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-10 left-10 right-10">
+<p class="text-white text-2xl font-headline font-extrabold leading-tight">
+    Empowering students <br/>through expert guidance.
+</p>
+</div>
+</div>
+<div class="absolute -bottom-8 -right-8 z-20 bg-white p-5 rounded-3xl shadow-2xl flex items-center gap-4 transform rotate-3 group-hover:rotate-0 transition-transform duration-500 delay-75">
+<div class="w-12 h-12 rounded-full bg-sky/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-sky" style="font-variation-settings: 'FILL' 1;">videocam</span>
+</div>
+<div>
+<p class="text-xs font-bold text-forest/40 uppercase tracking-widest">Live sessions</p>
+<p class="font-headline font-extrabold text-forest">Available Now</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const togglePassword1Btn = document.getElementById('toggle-password1');
+    const togglePassword1Icon = document.getElementById('toggle-password1-icon');
+    const password1Input = document.getElementById('{{ form.password1.id_for_label }}');
+    if (togglePassword1Btn && password1Input) {
+        togglePassword1Btn.addEventListener('click', () => {
+            const showing = password1Input.type === 'text';
+            password1Input.type = showing ? 'password' : 'text';
+            togglePassword1Icon.textContent = showing ? 'visibility' : 'visibility_off';
+        });
+    }
+</script>
+{% endblock %}

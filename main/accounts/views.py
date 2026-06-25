@@ -11,6 +11,10 @@ from accounts.forms import (
 )
 
 
+def home_view(request):
+    return render(request, "accounts/index.html")
+
+
 class EmailLoginView(LoginView):
     authentication_form = EmailAuthenticationForm
     template_name = "accounts/login.html"

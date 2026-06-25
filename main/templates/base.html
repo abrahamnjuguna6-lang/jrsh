@@ -1,0 +1,191 @@
+{% load static %}<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>{% block title %}jrsh | Tuition management, finally all in one place{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Public+Sans:wght@700;800;900&family=Bricolage+Grotesque:wght@800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          primary: "#1e7a5a",
+          "on-primary": "#ffffff",
+          forest: "#173a2c",
+          gold: "#eab04c",
+          sky: "#3f86b5",
+          cream: "#fbf7ef",
+          "warm-border": "#ece4d4",
+        },
+        borderRadius: {
+          "DEFAULT": "0.5rem",
+          "lg": "1rem",
+          "xl": "1.5rem",
+          "2xl": "1.75rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          headline: ["Bricolage Grotesque", "Public Sans", "sans-serif"],
+          display: ["Public Sans", "sans-serif"],
+          body: ["Plus Jakarta Sans", "sans-serif"],
+          label: ["Public Sans", "sans-serif"]
+        },
+      },
+    },
+  }
+</script>
+<style>
+  .font-headline { font-family: 'Bricolage Grotesque', sans-serif; }
+  .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .organic-blob {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body class="bg-cream font-body text-forest selection:bg-primary selection:text-white overflow-x-hidden">
+
+{% block header %}
+<header class="fixed top-0 w-full z-50 bg-[#fbf7ef] border-b border-[#ece4d4]">
+<div class="flex justify-between items-center px-4 sm:px-6 lg:px-8 py-3 sm:py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-6 lg:gap-12">
+<a class="transition-transform duration-200 hover:scale-105" href="{% url 'home' %}">
+<img alt="jrsh logo" class="h-8 sm:h-10 w-auto" src="{% static 'images/jrsh/logo.png' %}"/>
+</a>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors" href="#how-it-works">How it works</a>
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors" href="#find-tutor">Find a tutor</a>
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors" href="#parents">For parents</a>
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors" href="#tutors">For tutors</a>
+</nav>
+</div>
+<div class="flex items-center gap-2 sm:gap-4 lg:gap-6">
+<a class="hidden sm:block text-[#173a2c] font-bold hover:text-[#1e7a5a] transition-colors" href="{% url 'login' %}">Log in</a>
+<a class="bg-primary text-white font-bold px-4 sm:px-8 py-2 sm:py-3 text-sm sm:text-base rounded-full hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary/20" href="{% url 'register-parent' %}">
+    Get started
+</a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-full text-forest hover:bg-forest/5 transition-colors" id="mobile-menu-button" type="button">
+<span class="material-symbols-outlined" id="mobile-menu-icon-open">menu</span>
+<span class="material-symbols-outlined hidden" id="mobile-menu-icon-close">close</span>
+</button>
+</div>
+</div>
+<!-- Mobile nav panel: toggled by #mobile-menu-button, see script at the bottom of this file -->
+<nav class="hidden lg:hidden border-t border-[#ece4d4] bg-[#fbf7ef]" id="mobile-menu">
+<div class="flex flex-col px-4 sm:px-6 py-2 max-w-7xl mx-auto">
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors py-3 border-b border-[#ece4d4]/60" href="#how-it-works">How it works</a>
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors py-3 border-b border-[#ece4d4]/60" href="#find-tutor">Find a tutor</a>
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors py-3 border-b border-[#ece4d4]/60" href="#parents">For parents</a>
+<a class="text-[#173a2c] font-medium hover:text-[#1e7a5a] transition-colors py-3 border-b border-[#ece4d4]/60 sm:border-b-0" href="#tutors">For tutors</a>
+<a class="sm:hidden text-[#173a2c] font-bold hover:text-[#1e7a5a] transition-colors py-3" href="{% url 'login' %}">Log in</a>
+</div>
+</nav>
+</header>
+{% endblock %}
+
+<main class="{% block main_class %}pt-24{% endblock %}">
+{% block content %}{% endblock %}
+</main>
+
+{% block footer %}
+<footer class="bg-forest text-white py-16">
+<div class="flex flex-col md:flex-row justify-between items-start px-8 max-w-7xl mx-auto">
+<div class="mb-12 md:mb-0 max-w-sm">
+<img alt="jrsh logo" class="h-10 w-auto mb-6 brightness-0 invert" src="{% static 'images/jrsh/logo.png' %}"/>
+<p class="text-[#fbf7ef]/80 leading-relaxed mb-8">The all-in-one platform for modern tuition management. Empowering tutors, supporting parents, and inspiring students.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">mail</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12 lg:gap-24">
+<div>
+<h5 class="font-headline font-bold text-white mb-6">Product</h5>
+<ul class="space-y-4 text-[#fbf7ef]/60">
+<li><a class="hover:text-primary transition-colors" href="#how-it-works">How it works</a></li>
+<li><a class="hover:text-primary transition-colors" href="#find-tutor">Find a tutor</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Curriculum</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-bold text-white mb-6">Community</h5>
+<ul class="space-y-4 text-[#fbf7ef]/60">
+<li><a class="hover:text-primary transition-colors" href="{% url 'register-tutor' %}">For Tutors</a></li>
+<li><a class="hover:text-primary transition-colors" href="{% url 'register-parent' %}">For Parents</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<h5 class="font-headline font-bold text-white mb-6">Legal</h5>
+<ul class="space-y-4 text-[#fbf7ef]/60">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 pt-16 mt-16 border-t border-white/10 text-center md:text-left">
+<p class="text-[#fbf7ef]/40 text-sm">&copy; 2026 jrsh tuition management. All rights reserved.</p>
+</div>
+</footer>
+{% endblock %}
+
+<script>
+    // Mobile nav toggle: button flips `hidden` on the #mobile-menu panel and
+    // swaps the menu/close icons. aria-expanded is kept in sync for screen readers.
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('mobile-menu-icon-open');
+    const menuIconClose = document.getElementById('mobile-menu-icon-close');
+
+    function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+    }
+
+    if (menuButton && mobileMenu) {
+        menuButton.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuIconOpen.classList.add('hidden');
+                menuIconClose.classList.remove('hidden');
+                menuButton.setAttribute('aria-expanded', 'true');
+            }
+        });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                closeMobileMenu();
+            }
+        });
+    });
+</script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

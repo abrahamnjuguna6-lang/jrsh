@@ -1,22 +1,29 @@
-# Tutor Connect
+# jrsh
 
-Tutor Connect is a marketplace and learning-management platform that lets parents discover, book, and manage homeschool tutors, while tutors deliver lessons, assignments, resources, and progress reports. The platform supports both online and in-person learning.
+jrsh is a tuition management platform that lets parents discover, book, and manage vetted tutors for online and in-person lessons, while tutors manage students, lessons, assignments, resources, and progress reports.
 
 ## Tech Stack
 
 - Python 3.13
 - Django 6.0.6
 - SQLite (development database)
+- Tailwind CSS via the CDN script (no build step yet — see Notes)
 
 ## Project Structure
 
 ```
 jrsh/
-├── main/                   # Django project root
+├── main/                              # Django project root
 │   ├── manage.py
 │   ├── requirements.txt
-│   ├── accounts/           # Authentication & user roles app
-│   └── main/                # Django settings/urls/wsgi/asgi
+│   ├── accounts/                      # Authentication, user roles, and auth templates
+│   │   └── templates/accounts/        # index/login/register page templates
+│   ├── static/images/jrsh/            # Logo + lifestyle photography
+│   ├── templates/                     # Shared site-wide templates
+│   │   ├── base.html                  # Marketing layout: header/nav/footer
+│   │   └── auth_base.html             # Minimal layout for login/register screens
+│   └── main/                          # Django settings/urls/wsgi/asgi
+├── DESIGN.md                          # jrsh brand/design system reference
 └── README.md
 ```
 
@@ -28,6 +35,15 @@ jrsh/
 - **Administrator** — manages the platform, verifies tutors, manages users, resolves disputes
 
 Authentication uses a custom email-based `User` model (`accounts` app) with a `role` field, plus per-role profile models (`ParentProfile`, `TutorProfile`, `StudentProfile`).
+
+## Pages
+
+- `/` — marketing landing page
+- `/accounts/login/` — login
+- `/accounts/register/parent/` — parent sign-up
+- `/accounts/register/tutor/` — tutor sign-up
+- `/accounts/students/create/` — a logged-in Parent adds a Student (role-gated)
+- `/admin/` — Django admin
 
 ## Setup
 
@@ -72,7 +88,7 @@ Authentication uses a custom email-based `User` model (`accounts` app) with a `r
    python manage.py runserver
    ```
 
-   The app will be available at `http://127.0.0.1:8000/`. The Django admin is at `/admin/`.
+   The app will be available at `http://127.0.0.1:8000/`.
 
 ## Running Tests
 
@@ -83,5 +99,6 @@ python manage.py test accounts
 
 ## Notes
 
-- This is an early-stage MVP: authentication models, forms, and login/logout views exist, but frontend templates are not yet implemented.
+- Tailwind is loaded via the CDN `<script>` tag (no build step) — fine for this MVP stage, but should be swapped for a real Tailwind build (e.g. `django-tailwind`) before production, since the CDN script isn't purged/optimized.
 - `db.sqlite3` and any virtual environment directories are gitignored — each developer runs their own local database and environment.
+- Page designs are authored in Google Stitch first, then hand-adapted into Django templates — see `DESIGN.md` for the brand/design system reference.
